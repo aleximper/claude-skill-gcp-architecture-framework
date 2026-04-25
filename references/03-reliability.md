@@ -1,9 +1,9 @@
-# Pilar 3 — Reliability
+# Pillar 3 — Reliability
 
 > "Design and operate resilient and highly available workloads in the cloud."
-> Fuente: https://docs.cloud.google.com/architecture/framework/reliability
+> Source: https://docs.cloud.google.com/architecture/framework/reliability
 
-Foco: que el sistema cumpla su función ante fallas, escale con la demanda y se recupere rápido. **Reliability es responsabilidad de toda la org**, no solo SRE.
+Focus: the system performs its function under failure, scales with demand, and recovers fast. **Reliability is the responsibility of the entire org**, not just SRE.
 
 ---
 
@@ -11,12 +11,12 @@ Foco: que el sistema cumpla su función ante fallas, escale con la demanda y se 
 
 URL: `/reliability/define-reliability-based-on-user-experience-goals`
 
-**Idea central**: Reliability se mide desde la perspectiva del usuario, no del recurso.
+**Core idea**: Reliability is measured from the user's perspective, not from the resource's.
 
-**Cómo aplicar**:
-- SLI = "% de requests que el usuario percibe como exitosos" (status 2xx/3xx + latencia < umbral), no "% de tiempo que el pod está Ready".
-- Definir golden signals por servicio: latency, traffic, errors, saturation.
-- Críticos primero: login (Keycloak), pagos, integraciones cliente (Kong). Tier inferior puede tolerar SLOs menos estrictos.
+**How to apply**:
+- SLI = "% of requests the user perceives as successful" (status 2xx/3xx + latency < threshold), not "% of time the pod is Ready".
+- Define golden signals per service: latency, traffic, errors, saturation.
+- Critical first: login (Keycloak), payments, customer integrations (Kong). Lower tiers can tolerate looser SLOs.
 
 ---
 
@@ -24,16 +24,16 @@ URL: `/reliability/define-reliability-based-on-user-experience-goals`
 
 URL: `/reliability/set-targets`
 
-**Idea central**: Targets alcanzables, alineados con el negocio. La reliability es responsabilidad organizacional.
+**Core idea**: Achievable targets, aligned with the business. Reliability is an organizational responsibility.
 
-**Cómo aplicar**:
-- Cada nueve adicional duplica costo. 99.9% (43 min/mes) ≠ 99.99% (4 min/mes).
-- Error budget formal: si se quema, freeze de releases hasta restablecer.
-- SLO < SLA externo (margen de seguridad).
-- Documentar SLO en repo del servicio + dashboard público interno.
+**How to apply**:
+- Each extra nine doubles the cost. 99.9% (43 min/month) ≠ 99.99% (4 min/month).
+- Formal error budget: if it burns, freeze releases until restored.
+- SLO < external SLA (safety margin).
+- Document the SLO in the service repo + an internal public dashboard.
 
 **Anti-patterns**:
-- "99.99% en todo" → costo desproporcionado y nunca real.
+- "99.99% across the board" → disproportionate cost and never actually achieved.
 
 ---
 
@@ -41,18 +41,18 @@ URL: `/reliability/set-targets`
 
 URL: `/reliability/build-highly-available-systems`
 
-**Idea central**: Redundancia en infra para sobrevivir fallas de componentes individuales.
+**Core idea**: Infrastructure redundancy to survive the failure of individual components.
 
-**Cómo aplicar**:
-- Multi-zona obligatorio para tier 1: GKE regional clusters (no zonal), Cloud Run multi-region si el servicio lo justifica.
-- Cloud SQL HA con failover replica + backups + PITR.
-- GCS multi-region o dual-region para datos críticos; lifecycle policies para clases más frías.
-- Load Balancer global con backends en múltiples regiones para servicios externos críticos.
-- Para microfrontends en GCS: dual-region + Cloud CDN.
+**How to apply**:
+- Multi-zone is mandatory for tier 1: GKE regional clusters (not zonal), Cloud Run multi-region when the service justifies it.
+- Cloud SQL HA with failover replica + backups + PITR.
+- GCS multi-region or dual-region for critical data; lifecycle policies into colder classes.
+- Global Load Balancer with backends in multiple regions for critical external services.
+- For microfrontends in GCS: dual-region + Cloud CDN.
 
 **Anti-patterns**:
-- GKE zonal en prod (recurso barato pero zona = SPOF).
-- Cloud SQL sin réplica HA "porque hay backup" — backup ≠ HA.
+- Zonal GKE in prod (cheap resource but a zone = SPOF).
+- Cloud SQL with no HA replica "because we have backups" — backup ≠ HA.
 
 ---
 
@@ -60,13 +60,13 @@ URL: `/reliability/build-highly-available-systems`
 
 URL: `/reliability/horizontal-scalability`
 
-**Idea central**: Distribuir carga en múltiples instancias mejora reliability y capacity.
+**Core idea**: Distributing load across multiple instances improves reliability and capacity.
 
-**Cómo aplicar**:
-- Stateless por defecto. Estado en Cloud SQL, Memorystore, Firestore — nunca en pod local.
-- HPA en GKE basado en métricas custom (RPS, queue depth) cuando CPU no refleje demanda.
-- Cloud Run autoscale sin esfuerzo, pero validar `max-instances` para evitar costos desbocados.
-- Pub/Sub para desacoplar productores/consumidores y absorber picos.
+**How to apply**:
+- Stateless by default. State in Cloud SQL, Memorystore, Firestore — never on a local pod.
+- HPA on GKE based on custom metrics (RPS, queue depth) when CPU doesn't reflect demand.
+- Cloud Run autoscales effortlessly, but validate `max-instances` to prevent runaway cost.
+- Pub/Sub to decouple producers/consumers and absorb spikes.
 
 ---
 
@@ -74,14 +74,14 @@ URL: `/reliability/horizontal-scalability`
 
 URL: `/reliability/observability`
 
-**Idea central**: Monitoreo continuo para detectar tendencias y prevenir fallas.
+**Core idea**: Continuous monitoring to detect trends and prevent failures.
 
-**Cómo aplicar**:
-- 3 pilares: metrics (Cloud Monitoring), logs (Cloud Logging), traces (Cloud Trace) — todos correlacionados por trace ID.
-- OpenTelemetry como estándar; auto-instrumentation para frameworks comunes.
-- Dashboards por servicio: golden signals + dependencies.
-- Alertas basadas en SLO burn-rate (multi-window, multi-burn-rate).
-- Distributed tracing para diagnosticar latencia en cadenas Kong → Cloud Run → Cloud SQL.
+**How to apply**:
+- 3 pillars: metrics (Cloud Monitoring), logs (Cloud Logging), traces (Cloud Trace) — all correlated by trace ID.
+- OpenTelemetry as the standard; auto-instrumentation for common frameworks.
+- Per-service dashboards: golden signals + dependencies.
+- Alerts based on SLO burn-rate (multi-window, multi-burn-rate).
+- Distributed tracing to diagnose latency in Kong → Cloud Run → Cloud SQL chains.
 
 ---
 
@@ -89,18 +89,18 @@ URL: `/reliability/observability`
 
 URL: `/reliability/graceful-degradation`
 
-**Idea central**: Mantener funcionalidad parcial en lugar de outage total.
+**Core idea**: Maintain partial functionality instead of a total outage.
 
-**Cómo aplicar**:
-- Circuit breakers (resilience4j, Polly, etc.) en clientes hacia upstreams.
-- Timeouts agresivos + retries con jitter exponencial.
-- Bulkheads: aislar pools de threads/conexiones por dependencia.
-- Modo degradado: si recommendation engine falla, mostrar listado plano. Si search falla, mostrar resultados cacheados.
-- Feature flags para apagar features no críticas bajo presión.
+**How to apply**:
+- Circuit breakers (resilience4j, Polly, etc.) on clients to upstreams.
+- Aggressive timeouts + retries with exponential jitter.
+- Bulkheads: isolate thread/connection pools per dependency.
+- Degraded mode: if the recommendation engine fails, show a flat list. If search fails, show cached results.
+- Feature flags to turn off non-critical features under pressure.
 
 **Anti-patterns**:
-- Retries sin jitter ni cap → tormenta de retries.
-- Cascada de fallas porque ningún servicio tiene timeout.
+- Retries with no jitter or cap → retry storms.
+- Cascading failures because no service has a timeout.
 
 ---
 
@@ -108,13 +108,13 @@ URL: `/reliability/graceful-degradation`
 
 URL: `/reliability/perform-testing-for-recovery-from-failures`
 
-**Idea central**: Validar que mecanismos automáticos de recovery y failover funcionan.
+**Core idea**: Validate that automated recovery and failover mechanisms actually work.
 
-**Cómo aplicar**:
-- Chaos engineering controlado en QA/Staging primero (kill pod, drop network, increase latency).
-- DR drills agendados: failover regional documentado, ejecutado, cronometrado.
-- Game days trimestrales para incidentes críticos.
-- Validar RTO real, no asumido.
+**How to apply**:
+- Controlled chaos engineering, in QA/Staging first (kill pod, drop network, increase latency).
+- Scheduled DR drills: regional failover documented, executed, timed.
+- Quarterly game days for critical incidents.
+- Validate real RTO, not assumed RTO.
 
 ---
 
@@ -122,17 +122,17 @@ URL: `/reliability/perform-testing-for-recovery-from-failures`
 
 URL: `/reliability/perform-testing-for-recovery-from-data-loss`
 
-**Idea central**: Probar backups y restauración periódicamente — no asumir que funcionan.
+**Core idea**: Test backups and restoration periodically — don't assume they work.
 
-**Cómo aplicar**:
-- Restaurar backups en proyecto aislado periódicamente (mensual para tier 1).
-- Validar RPO real contra esperado.
-- Cloud SQL: PITR + on-demand backups + export schedule a GCS.
-- GCS: versioning + Object Lifecycle + retention policies para datos críticos.
-- Documentar runbook de restauración con el patrón de tablas `_restore` ya validado.
+**How to apply**:
+- Restore backups in an isolated project periodically (monthly for tier 1).
+- Validate real RPO against the expected one.
+- Cloud SQL: PITR + on-demand backups + scheduled exports to GCS.
+- GCS: versioning + Object Lifecycle + retention policies for critical data.
+- Document the restoration runbook with the already-validated `_restore` table pattern.
 
 **Anti-patterns**:
-- "Tenemos backups" sin haber restaurado nunca → backup teórico.
+- "We have backups" but never restored them → theoretical backup.
 
 ---
 
@@ -140,27 +140,27 @@ URL: `/reliability/perform-testing-for-recovery-from-data-loss`
 
 URL: `/reliability/conduct-postmortems`
 
-**Idea central**: Aprender de cada incidente y prevenir recurrencias.
+**Core idea**: Learn from each incident and prevent recurrences.
 
-**Cómo aplicar**:
-- Blameless: foco en sistemas, procesos, herramientas — no personas.
-- Template: timeline, impacto, causa raíz, contributing factors, action items con owner+fecha.
-- Repositorio centralizado de postmortems searchable.
-- Action items en backlog con prioridad real, no "se le hace seguimiento".
+**How to apply**:
+- Blameless: focus on systems, processes, tools — not people.
+- Template: timeline, impact, root cause, contributing factors, action items with owner+date.
+- Centralized, searchable postmortem repository.
+- Action items in the backlog with real priority, not "we'll keep an eye on it".
 
 ---
 
 ## Quick checklist Reliability
 
-- [ ] SLOs/SLIs UX-driven definidos por servicio crítico
-- [ ] Error budget activo con consecuencias (freeze releases)
-- [ ] GKE regional (no zonal) en prod
-- [ ] Cloud SQL HA + PITR + backups exportados
-- [ ] GCS dual/multi-region para datos críticos
-- [ ] Stateless + HPA con métricas custom
-- [ ] Distributed tracing (OpenTelemetry) operativo
-- [ ] Alertas basadas en SLO burn-rate
-- [ ] Circuit breakers + timeouts + retries con jitter
-- [ ] DR drills ejecutados (no solo documentados)
-- [ ] Restauración de backups validada periódicamente
-- [ ] Postmortems blameless con action items con owner
+- [ ] UX-driven SLOs/SLIs defined per critical service
+- [ ] Active error budget with consequences (release freeze)
+- [ ] GKE regional (not zonal) in prod
+- [ ] Cloud SQL HA + PITR + exported backups
+- [ ] GCS dual/multi-region for critical data
+- [ ] Stateless + HPA with custom metrics
+- [ ] Distributed tracing (OpenTelemetry) operational
+- [ ] Alerts based on SLO burn-rate
+- [ ] Circuit breakers + timeouts + retries with jitter
+- [ ] DR drills executed (not just documented)
+- [ ] Backup restoration validated periodically
+- [ ] Blameless postmortems with assigned owners

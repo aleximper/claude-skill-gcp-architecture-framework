@@ -1,9 +1,9 @@
-# Pilar 4 — Cost Optimization
+# Pillar 4 — Cost Optimization
 
 > "Maximize the business value of your investment in Google Cloud."
-> Fuente: https://docs.cloud.google.com/architecture/framework/cost-optimization
+> Source: https://docs.cloud.google.com/architecture/framework/cost-optimization
 
-Foco: alinear gasto con valor de negocio. **No es "reducir costo a toda costa"**, es maximizar value-per-dollar.
+Focus: align spend with business value. **It's not "cut cost at all costs"** — it's about maximizing value-per-dollar.
 
 ---
 
@@ -11,17 +11,17 @@ Foco: alinear gasto con valor de negocio. **No es "reducir costo a toda costa"**
 
 URL: `/cost-optimization/align-cloud-spending-business-value`
 
-**Idea central**: Asegurar que cada dólar gastado en cloud entrega valor medible al negocio.
+**Core idea**: Ensure every dollar spent on cloud delivers measurable value to the business.
 
-**Cómo aplicar**:
-- Tags de costo obligatorios en Terraform: `team`, `cost-center`, `product`, `environment`. Sin esto, no hay accountability.
-- Showback (informativo) → chargeback (asignado) por equipo. Empezar por showback mensual.
-- Mapear servicios GCP a productos/líneas de negocio. Reportes de costo por producto.
-- Decisiones tier por criticidad: tier 1 (paga premium HA), tier 3 (preemptible OK).
+**How to apply**:
+- Mandatory cost tags in Terraform: `team`, `cost-center`, `product`, `environment`. Without them, there is no accountability.
+- Showback (informational) → chargeback (assigned) per team. Start with monthly showback.
+- Map GCP services to products / business lines. Cost reports per product.
+- Tier decisions based on criticality: tier 1 (pays for premium HA), tier 3 (preemptible is fine).
 
 **Anti-patterns**:
-- Recursos sin owner → nadie los apaga, nadie los reduce.
-- "Cost optimization" como proyecto trimestral en vez de práctica continua.
+- Resources without an owner → nobody turns them off, nobody downsizes them.
+- "Cost optimization" as a quarterly project instead of a continuous practice.
 
 ---
 
@@ -29,14 +29,14 @@ URL: `/cost-optimization/align-cloud-spending-business-value`
 
 URL: `/cost-optimization/foster-culture-cost-awareness`
 
-**Idea central**: Cada persona considera el impacto de costo en sus decisiones; tienen acceso a la información de costo.
+**Core idea**: Everyone considers the cost impact of their decisions; they have access to cost information.
 
-**Cómo aplicar**:
-- Dashboards de costo accesibles a engineering (no solo finanzas).
-- Budget alerts a Slack/Email del equipo dueño antes de pasar el umbral.
-- Cost review en sprint planning para servicios con tendencia ascendente.
-- "Cost engineering champion" rotativo por equipo.
-- Compartir wins (ej. "redujimos $X migrando a Cloud Run min-instances=0 en QA").
+**How to apply**:
+- Cost dashboards accessible to engineering (not just finance).
+- Budget alerts to the owning team's Slack/Email before crossing the threshold.
+- Cost review in sprint planning for services with an upward trend.
+- A rotating "cost engineering champion" per team.
+- Share wins (e.g., "we cut $X by moving QA Cloud Run to min-instances=0").
 
 ---
 
@@ -44,28 +44,28 @@ URL: `/cost-optimization/foster-culture-cost-awareness`
 
 URL: `/cost-optimization/optimize-resource-usage`
 
-**Idea central**: Provisionar solo lo necesario; pagar solo lo consumido.
+**Core idea**: Provision only what's needed; pay only for what's consumed.
 
-**Cómo aplicar**:
+**How to apply**:
 - **Right-sizing**:
-  - GKE: VPA recommendations → ajustar requests. Workload Identity en lugar de nodos privilegiados.
-  - Cloud Run: validar CPU allocation ("only during requests" donde aplique), concurrency real, min-instances=0 en QA/Staging.
-  - Cloud SQL: revisar tier; usar read replicas para offload en lugar de upgrade.
-  - GCS: lifecycle policies a Nearline/Coldline/Archive.
-- **Commitments y discounts**:
-  - CUDs (Committed Use Discounts) 1-año para baseline estable (DBs, GKE node pools fijos).
-  - Spot VMs para batch / build / non-critical en GKE.
+  - GKE: VPA recommendations → tune requests. Workload Identity instead of privileged nodes.
+  - Cloud Run: validate CPU allocation ("only during requests" where applicable), real concurrency, min-instances=0 in QA/Staging.
+  - Cloud SQL: review tier; use read replicas for offload instead of upgrading.
+  - GCS: lifecycle policies to Nearline/Coldline/Archive.
+- **Commitments and discounts**:
+  - 1-year CUDs (Committed Use Discounts) for stable baseline (DBs, fixed GKE node pools).
+  - Spot VMs for batch / build / non-critical on GKE.
 - **Cleanup**:
-  - Discos sin attachment, IPs estáticas no asignadas, snapshots viejos, imágenes no usadas en Artifact Registry.
-  - Recommender API: idle resources, sobredimensionamiento.
+  - Unattached disks, unassigned static IPs, old snapshots, unused images in Artifact Registry.
+  - Recommender API: idle resources, oversizing.
 - **Network**:
-  - Premium tier solo donde se justifique latencia global.
-  - Egress entre regiones / zonas: medir y minimizar.
-  - Private Google Access / VPC Peering en lugar de NAT cuando aplique.
+  - Premium tier only where global latency justifies it.
+  - Cross-region / cross-zone egress: measure and minimize.
+  - Private Google Access / VPC Peering instead of NAT where applicable.
 
 **Anti-patterns**:
-- 35 servicios Cloud Run con `min-instances: 1` "para evitar cold start" → costo fijo invisible.
-- Logs Cloud Logging con retención default sin sink → factura crece sin control.
+- 35 Cloud Run services with `min-instances: 1` "to avoid cold starts" → invisible fixed cost.
+- Cloud Logging logs with default retention and no sink → bill grows unchecked.
 
 ---
 
@@ -73,27 +73,27 @@ URL: `/cost-optimization/optimize-resource-usage`
 
 URL: `/cost-optimization/optimize-continuously`
 
-**Idea central**: Monitoreo continuo de uso y costo, ajustes proactivos antes de que escalen.
+**Core idea**: Continuous monitoring of usage and cost, proactive adjustments before they snowball.
 
-**Cómo aplicar**:
-- FinOps cycle mensual: inform → optimize → operate.
-- Anomaly detection en Billing (detectar picos > X%).
-- BigQuery export de billing → dashboards Looker Studio con tendencias por servicio/tag.
-- Revisar Recommender weekly en proyectos con gasto > umbral.
-- Decommission proactivo: servicios deprecados borrar, no dejar "por si acaso".
+**How to apply**:
+- Monthly FinOps cycle: inform → optimize → operate.
+- Anomaly detection in Billing (detect spikes > X%).
+- BigQuery export of billing → Looker Studio dashboards with trends per service/tag.
+- Weekly Recommender review on projects with spend above the threshold.
+- Proactive decommissioning: delete deprecated services — don't keep them "just in case".
 
 ---
 
 ## Quick checklist Cost Optimization
 
-- [ ] Tags obligatorios en Terraform (team, cost-center, product, env)
-- [ ] Showback / chargeback por equipo
-- [ ] Budget alerts configurados a Slack
-- [ ] Recommender revisado mensualmente
-- [ ] Lifecycle policies en buckets GCS
-- [ ] CUDs evaluados para baseline estable
-- [ ] Cloud Run min-instances=0 en QA/Staging
-- [ ] Logs con sink a long-term storage; retención Cloud Logging acotada
-- [ ] BigQuery export billing + dashboard activo
-- [ ] Spot VMs / Preemptibles para batch/builds
-- [ ] Cleanup periódico (discos huérfanos, IPs, snapshots, imágenes)
+- [ ] Mandatory tags in Terraform (team, cost-center, product, env)
+- [ ] Showback / chargeback per team
+- [ ] Budget alerts wired to Slack
+- [ ] Recommender reviewed monthly
+- [ ] Lifecycle policies on GCS buckets
+- [ ] CUDs evaluated for stable baseline
+- [ ] Cloud Run min-instances=0 in QA/Staging
+- [ ] Logs sink to long-term storage; bounded Cloud Logging retention
+- [ ] BigQuery billing export + active dashboard
+- [ ] Spot VMs / Preemptibles for batch/builds
+- [ ] Periodic cleanup (orphan disks, IPs, snapshots, images)

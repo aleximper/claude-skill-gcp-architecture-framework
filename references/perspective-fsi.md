@@ -1,11 +1,11 @@
-# Perspectiva Cross-Pillar — Financial Services Industry (FSI)
+# Cross-Pillar Perspective — Financial Services Industry (FSI)
 
 > "FS organizations have specific considerations, particularly for architecture and resilience."
-> Fuente: https://docs.cloud.google.com/architecture/framework/perspectives/fsi
+> Source: https://docs.cloud.google.com/architecture/framework/perspectives/fsi
 
-Industrias financieras (banca, pagos, seguros, mercados) tienen exigencias regulatorias, de resiliencia y rendimiento que ajustan los pilares estándar.
+Financial industries (banking, payments, insurance, markets) carry regulatory, resilience, and performance demands that adjust the standard pillars.
 
-> Nota: aunque la empresa principal es logística, ciertos flujos pueden tener requerimientos similares (manejo de medios de pago, integración con clientes financieros, certificaciones de control). Aplica selectivamente.
+> Note: even when the primary business is logistics, certain flows can carry similar requirements (payment-method handling, integrations with financial customers, control certifications). Apply selectively.
 
 ---
 
@@ -13,72 +13,72 @@ Industrias financieras (banca, pagos, seguros, mercados) tienen exigencias regul
 
 URL: `/perspectives/fsi/operational-excellence`
 
-- **Change windows estrictos**: cambios productivos en ventanas autorizadas. Approvals de Risk + Compliance en cambios críticos.
-- **Runbooks regulatorios**: documentados, ejecutados y auditados.
-- **Capacity para cierres** (fin de mes, fin de año, T+1 settlement).
-- **Observabilidad para auditoría**: logs inmutables (Cloud Logging con retention policies + Bucket Lock en GCS).
+- **Strict change windows**: production changes only inside authorized windows. Risk + Compliance approvals on critical changes.
+- **Regulatory runbooks**: documented, executed, and audited.
+- **Capacity for closes** (month-end, year-end, T+1 settlement).
+- **Audit-grade observability**: immutable logs (Cloud Logging with retention policies + Bucket Lock on GCS).
 
 ## FSI — Security
 
 URL: `/perspectives/fsi/security`
 
-- **Regulatorio**: PCI-DSS (pagos), SOX (controles financieros), GLBA, regulaciones locales (Superintendencia financiera, BCRA, CMF según país).
-- **Encryption everywhere**: at-rest (CMEK obligatorio en datos financieros), in-transit (TLS 1.2+), in-use (Confidential Computing donde lo justifique).
-- **Key management**: HSM-backed keys (Cloud HSM / External Key Manager) para tokens de pago.
-- **Tokenization** para PAN (números de tarjeta) — NUNCA almacenar en claro.
-- **Fraud detection**: integrar con services como reCAPTCHA Enterprise, Fraud Prevention.
-- **Assured Workloads**: control packs para FSI cuando aplique.
-- **Privileged Access Management** estricto: just-in-time, approvals dual-control para producción.
+- **Regulatory**: PCI-DSS (payments), SOX (financial controls), GLBA, local regulations (financial superintendency, BCRA, CMF depending on country).
+- **Encryption everywhere**: at-rest (CMEK mandatory on financial data), in-transit (TLS 1.2+), in-use (Confidential Computing where it justifies the cost).
+- **Key management**: HSM-backed keys (Cloud HSM / External Key Manager) for payment tokens.
+- **Tokenization** for PAN (card numbers) — NEVER store in clear.
+- **Fraud detection**: integrate with services like reCAPTCHA Enterprise, Fraud Prevention.
+- **Assured Workloads**: control packs for FSI when applicable.
+- **Privileged Access Management** strict: just-in-time, dual-control approvals for production.
 
 ## FSI — Reliability
 
 URL: `/perspectives/fsi/reliability`
 
-- **DR multi-region obligatoria**: RTO/RPO en minutos para sistemas core (no horas).
-- **Hot-hot active-active** para servicios críticos donde el regulador lo exija.
-- **Determinismo**: idempotencia obligatoria en transacciones (avoid double charging).
-- **Reconciliación**: procesos de reconciliación automatizada al cierre, con alertas de discrepancias.
-- **Settlement & clearing windows**: tolerancia cero a missed deadlines.
-- **Audit trail**: cada transacción trazable end-to-end (correlation IDs + tracing + immutable logs).
+- **Multi-region DR mandatory**: RTO/RPO in minutes for core systems (not hours).
+- **Hot-hot active-active** for critical services where the regulator requires it.
+- **Determinism**: idempotency mandatory in transactions (avoid double charging).
+- **Reconciliation**: automated reconciliation processes at close, with discrepancy alerts.
+- **Settlement & clearing windows**: zero tolerance for missed deadlines.
+- **Audit trail**: every transaction traceable end-to-end (correlation IDs + tracing + immutable logs).
 
 ## FSI — Cost Optimization
 
 URL: `/perspectives/fsi/cost-optimization`
 
-- Trade-off central: **costo vs compliance/availability**. Usualmente compliance gana, pero documentar.
-- **CUDs amplios** para baseline regulado (es predecible).
-- **Tier por sensibilidad regulatoria**: datos PCI en infra dedicada con controles más caros; datos no regulados en infra estándar.
-- Costos de auditoría/compliance son recurrentes — incluir en TCO desde día 1.
+- Central trade-off: **cost vs compliance/availability**. Compliance usually wins, but document it.
+- **Wide CUDs** for the regulated baseline (it's predictable).
+- **Tiering by regulatory sensitivity**: PCI data on dedicated infra with more expensive controls; non-regulated data on standard infra.
+- Audit/compliance costs are recurring — include them in TCO from day 1.
 
 ## FSI — Performance Optimization
 
 URL: `/perspectives/fsi/performance-optimization`
 
-- **Latencia ultra-baja** en trading/pagos: Premium Network tier, regional placement cuidadoso, kernel tuning si aplica.
-- **Throughput sostenido** en cierres: capacity reservada (committed) + headroom.
-- **Determinismo > peak performance**: tail latency (P99.9) importa más que promedio.
-- **Testing realista**: cargas de cierre simuladas con datos reales anonimizados.
+- **Ultra-low latency** in trading/payments: Premium Network tier, careful regional placement, kernel tuning where applicable.
+- **Sustained throughput** at close: reserved (committed) capacity + headroom.
+- **Determinism > peak performance**: tail latency (P99.9) matters more than the average.
+- **Realistic testing**: simulate close-time loads with anonymized real data.
 
 ---
 
-## Cuándo usar esta perspectiva
+## When to use this perspective
 
-- Sistemas que procesan pagos / facturación / cobranzas
-- Integración con instituciones financieras (open banking, PSE, ACH)
-- Almacenamiento de datos sensibles regulados (PAN, datos personales financieros)
-- Servicios bajo contratos con SLA externo financiero
-- Certificaciones tipo PCI-DSS, SOC 2 Type II, ISO 27001 con foco financiero
+- Systems processing payments / billing / collections
+- Integrations with financial institutions (open banking, PSE, ACH)
+- Storing regulated sensitive data (PAN, financial personal data)
+- Services under contracts with external financial SLAs
+- Certifications such as PCI-DSS, SOC 2 Type II, ISO 27001 with a financial focus
 
 ## Quick checklist FSI
 
-- [ ] CMEK en datos financieros
-- [ ] Tokenization para PAN; nunca almacenar en claro
-- [ ] HSM-backed keys donde lo exija el regulador
-- [ ] Privileged Access Management con just-in-time + dual approval
-- [ ] Audit trail end-to-end con correlation IDs
-- [ ] Logs inmutables (Bucket Lock + retention policy)
-- [ ] DR multi-region con RTO/RPO en minutos
-- [ ] Idempotencia obligatoria en transacciones
-- [ ] Reconciliación automatizada con alertas
-- [ ] Tail latency P99.9 dentro del SLA
-- [ ] Compliance continua, no anual de auditoría
+- [ ] CMEK on financial data
+- [ ] Tokenization for PAN; never store in clear
+- [ ] HSM-backed keys where the regulator requires
+- [ ] Privileged Access Management with just-in-time + dual approval
+- [ ] End-to-end audit trail with correlation IDs
+- [ ] Immutable logs (Bucket Lock + retention policy)
+- [ ] Multi-region DR with RTO/RPO in minutes
+- [ ] Mandatory idempotency in transactions
+- [ ] Automated reconciliation with alerts
+- [ ] Tail latency P99.9 within the SLA
+- [ ] Continuous compliance, not annual audit-prep

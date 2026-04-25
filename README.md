@@ -1,44 +1,44 @@
 # Claude Skill — GCP Architecture Framework
 
-Skill para [Claude Code](https://docs.anthropic.com/claude/docs/claude-code) (y compatible con Claude.ai a través del modelo de skills) que destila el **[Google Cloud Well-Architected Framework](https://docs.cloud.google.com/architecture/framework)** en una referencia accionable.
+A skill for [Claude Code](https://docs.anthropic.com/claude/docs/claude-code) (also compatible with Claude.ai through the skills model) that distills the **[Google Cloud Well-Architected Framework](https://docs.cloud.google.com/architecture/framework)** into an actionable reference.
 
-Cubre los **6 pilares oficiales** + las dos perspectivas cross-pillar (AI/ML y Financial Services), con cada principio acompañado de **cómo aplicarlo en servicios GCP concretos** (GKE, Cloud Run, Cloud Armor, IAP, Terraform, etc.).
+It covers the **6 official pillars** plus the two cross-pillar perspectives (AI/ML and Financial Services), with each principle paired with **how to apply it on concrete GCP services** (GKE, Cloud Run, Cloud Armor, IAP, Terraform, etc.).
 
-Contenido en español con la terminología técnica preservada en inglés (alineada con la doc canónica).
+Content is in English, aligned with the canonical documentation.
 
-## ¿Qué incluye?
+## What's included
 
-| Recurso | Propósito |
+| Resource | Purpose |
 |---|---|
-| `SKILL.md` | Entry point: triggers de activación + índice |
-| `references/01-operational-excellence.md` | Pilar 1: CloudOps, incidentes, automatización (5 principios) |
-| `references/02-security.md` | Pilar 2: security-by-design, zero trust, shift-left, AI seguro (7 principios) |
-| `references/03-reliability.md` | Pilar 3: SLOs UX-driven, redundancia, observabilidad, recovery (9 principios) |
-| `references/04-cost-optimization.md` | Pilar 4: alinear con valor, cost-awareness (4 principios) |
-| `references/05-performance-optimization.md` | Pilar 5: planificación, elasticidad, modularidad (4 principios) |
-| `references/06-sustainability.md` | Pilar 6: regiones bajo-carbono, eficiencia (8 principios) |
-| `references/perspective-ai-ml.md` | Cross-pillar: workloads AI/ML |
-| `references/perspective-fsi.md` | Cross-pillar: industria financiera |
-| `references/design-review-checklist.md` | 30+ preguntas para revisar PRs / RFCs / ADRs |
-| `references/gcp-services-map.md` | Mapa "necesidad → servicio GCP" |
+| `SKILL.md` | Entry point: activation triggers + index |
+| `references/01-operational-excellence.md` | Pillar 1: CloudOps, incidents, automation (5 principles) |
+| `references/02-security.md` | Pillar 2: security-by-design, zero trust, shift-left, secure AI (7 principles) |
+| `references/03-reliability.md` | Pillar 3: UX-driven SLOs, redundancy, observability, recovery (9 principles) |
+| `references/04-cost-optimization.md` | Pillar 4: align with value, cost-awareness (4 principles) |
+| `references/05-performance-optimization.md` | Pillar 5: planning, elasticity, modularity (4 principles) |
+| `references/06-sustainability.md` | Pillar 6: low-carbon regions, efficiency (8 principles) |
+| `references/perspective-ai-ml.md` | Cross-pillar: AI/ML workloads |
+| `references/perspective-fsi.md` | Cross-pillar: financial services industry |
+| `references/design-review-checklist.md` | 30+ questions for reviewing PRs / RFCs / ADRs |
+| `references/gcp-services-map.md` | "Need → GCP service" map |
 
-## Instalación
+## Installation
 
-### Opción A — Skill global (todas tus sesiones de Claude Code)
+### Option A — Global skill (every Claude Code session)
 
 ```bash
 git clone https://github.com/aleximper/claude-skill-gcp-architecture-framework.git \
   ~/.claude/skills/gcp-architecture-framework
 ```
 
-### Opción B — Skill por proyecto
+### Option B — Per-project skill
 
 ```bash
 git clone https://github.com/aleximper/claude-skill-gcp-architecture-framework.git \
   .claude/skills/gcp-architecture-framework
 ```
 
-### Opción C — Como submódulo
+### Option C — As a submodule
 
 ```bash
 git submodule add \
@@ -46,63 +46,63 @@ git submodule add \
   .claude/skills/gcp-architecture-framework
 ```
 
-Verifica que aparezca en el listado de skills disponibles al iniciar Claude Code.
+Verify it appears in the available skills list when Claude Code starts.
 
-## ¿Cuándo se activa?
+## When does it activate?
 
-Claude lo invoca automáticamente cuando se trabaja en:
+Claude invokes it automatically when working on:
 
-- Diseño o revisión de arquitectura GCP (microservicio, microfrontend, integración)
-- Terraform para GCP (`tf-infrastructure/`, `tf-modules/`, módulos cloud)
-- Definición de SLOs/SLIs, retries, healthchecks, failover/DR
-- Evaluación de costos / FinOps / right-sizing / commitments
-- Auditorías de seguridad (zero trust, IAM, Cloud Armor, IAP, WAF)
-- Optimización de performance (autoscaling, latencia, throughput)
-- Workloads AI/ML en Vertex AI / GKE
-- Compliance regulatorio (financiero, residencia de datos)
-- Design reviews / RFC / ADR de arquitectura
+- GCP architecture design or review (microservice, microfrontend, integration)
+- Terraform for GCP (`tf-infrastructure/`, `tf-modules/`, cloud modules)
+- SLO/SLI definitions, retries, healthchecks, failover/DR
+- Cost / FinOps / right-sizing / commitments evaluation
+- Security audits (zero trust, IAM, Cloud Armor, IAP, WAF)
+- Performance optimization (autoscaling, latency, throughput)
+- AI/ML workloads on Vertex AI / GKE
+- Regulatory compliance (financial, data residency)
+- Architecture design reviews / RFCs / ADRs
 
-## Estructura de un principio (ejemplo)
+## Structure of a principle (example)
 
 ```markdown
 ## 2.4 Implement preemptive cyber defense
 
 URL: /security/implement-preemptive-cyber-defense
 
-**Idea central**: Postura proactiva con threat intelligence + controles en capas.
+**Core idea**: Proactive posture with threat intelligence + layered controls.
 
-**Cómo aplicar**:
-- Cloud Armor con WAF rules (OWASP Top 10) en Load Balancers externos
-- Security Command Center Premium/Enterprise para findings + threat detection
-- Container Threat Detection en GKE
+**How to apply**:
+- Cloud Armor with WAF rules (OWASP Top 10) on external Load Balancers
+- Security Command Center Premium/Enterprise for findings + threat detection
+- Container Threat Detection on GKE
 - ...
 
 **Anti-patterns**:
-- LB externo sin Cloud Armor → expuesto a OWASP Top 10
+- External LB without Cloud Armor → exposed to OWASP Top 10
 - ...
 ```
 
-## Fuente canónica
+## Canonical source
 
-https://docs.cloud.google.com/architecture/framework — última sincronización: **abril 2026**.
+https://docs.cloud.google.com/architecture/framework — last synced: **April 2026**.
 
-El framework es mantenido por Google Cloud. Este repo es una destilación accionable y opinada, **no** un fork ni reproducción literal.
+The framework is maintained by Google Cloud. This repo is an actionable, opinionated distillation — **not** a fork or literal reproduction.
 
-## Filosofía de diseño
+## Design philosophy
 
-- **Token-efficient**: `SKILL.md` compacto (~5K), referencias se cargan on-demand cuando Claude las necesita
-- **Mapeo accionable**: cada principio → servicio GCP concreto, no solo teoría
-- **Trade-offs explícitos**: los pilares compiten (reliability vs cost). El skill insiste en documentar las decisiones
-- **Anti-patterns**: cada pilar incluye los errores comunes que ya conocemos del campo
+- **Token-efficient**: `SKILL.md` is compact (~5K); references are loaded on demand when Claude needs them
+- **Actionable mapping**: every principle → concrete GCP service, not just theory
+- **Explicit trade-offs**: pillars compete (reliability vs cost). The skill insists on documenting the decisions
+- **Anti-patterns**: every pillar includes the common mistakes already known from the field
 
-## Contribuir
+## Contributing
 
-Issues y PRs bienvenidos para:
+Issues and PRs welcome for:
 
-- Nuevos servicios GCP que aparezcan en el catálogo
-- Anti-patterns adicionales encontrados en producción
-- Correcciones cuando Google actualice el framework oficial
+- New GCP services that show up in the catalog
+- Additional anti-patterns observed in production
+- Corrections when Google updates the official framework
 
-## Licencia
+## License
 
 [MIT](LICENSE) © 2026 Jhon Ortiz

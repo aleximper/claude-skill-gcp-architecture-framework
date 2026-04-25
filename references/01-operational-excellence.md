@@ -1,9 +1,9 @@
-# Pilar 1 — Operational Excellence
+# Pillar 1 — Operational Excellence
 
 > "Efficiently deploy, operate, monitor, and manage your cloud workloads."
-> Fuente: https://docs.cloud.google.com/architecture/framework/operational-excellence
+> Source: https://docs.cloud.google.com/architecture/framework/operational-excellence
 
-Foco: que la arquitectura sea **fácil de operar, monitorear y mantener** en el tiempo. Optimización operativa continua, no entregable.
+Focus: making the architecture **easy to operate, monitor, and maintain** over time. Operations is a continuous optimization, not a deliverable.
 
 ---
 
@@ -11,18 +11,18 @@ Foco: que la arquitectura sea **fácil de operar, monitorear y mantener** en el 
 
 URL: `/operational-excellence/operational-readiness-and-performance-using-cloudops`
 
-**Idea central**: Define SLOs claros y respáldalos con monitoreo, performance testing y capacity planning.
+**Core idea**: Define clear SLOs and back them up with monitoring, performance testing, and capacity planning.
 
-**Cómo aplicar**:
-- Define SLOs por servicio antes de pasar a prod (latencia p95/p99, error rate, availability). Documéntalos en el repo del servicio.
-- Cloud Monitoring + Cloud Logging como base de observabilidad. Si no hay SIEM, al menos centraliza logs en sinks BigQuery/GCS para forense.
-- Capacity planning: revisar cuotas GCP por proyecto/región antes de eventos de carga. Solicitar incrementos con anticipación.
-- Performance testing en QA/Staging (que están dimensionados menores que prod, considerar ese gap al extrapolar).
-- Synthetic monitoring para flujos críticos (login Keycloak, llamadas a Kong, etc.).
+**How to apply**:
+- Define SLOs per service before going to prod (p95/p99 latency, error rate, availability). Document them in the service's repo.
+- Cloud Monitoring + Cloud Logging as the observability baseline. If there's no SIEM, at least centralize logs in BigQuery/GCS sinks for forensics.
+- Capacity planning: review GCP quotas per project/region before load events. Request increases ahead of time.
+- Performance testing in QA/Staging (which are smaller than prod — account for that gap when extrapolating).
+- Synthetic monitoring for critical flows (Keycloak login, calls to Kong, etc.).
 
 **Anti-patterns**:
-- "Monitoreo = alertas en CPU". CPU casi nunca refleja experiencia de usuario.
-- SLOs copiados ("99.99%") sin validar contra el costo de cumplirlos.
+- "Monitoring = CPU alerts". CPU rarely reflects user experience.
+- Copy-pasted SLOs ("99.99%") without validating the cost of meeting them.
 
 ---
 
@@ -30,18 +30,18 @@ URL: `/operational-excellence/operational-readiness-and-performance-using-cloudo
 
 URL: `/operational-excellence/manage-incidents-and-problems`
 
-**Idea central**: Minimizar el impacto de incidentes y prevenir recurrencia con observabilidad, runbooks, retrospectivas y medidas preventivas.
+**Core idea**: Minimize incident impact and prevent recurrence with observability, runbooks, retrospectives, and preventive measures.
 
-**Cómo aplicar**:
-- Runbooks versionados en repo (no en wiki que nadie actualiza). Uno por servicio crítico.
-- Postmortems blameless obligatorios para incidentes con impacto a usuario; action items con owner y fecha.
-- Alerting basado en SLO burn-rate, no en thresholds estáticos.
-- Distinguir incident management (apagar fuego) de problem management (causa raíz). Tickets separados.
-- On-call rotation con handoff documentado.
+**How to apply**:
+- Versioned runbooks in the repo (not in a wiki nobody updates). One per critical service.
+- Mandatory blameless postmortems for incidents with user impact; action items with owner and date.
+- Alerting based on SLO burn-rate, not static thresholds.
+- Distinguish incident management (firefighting) from problem management (root cause). Separate tickets.
+- On-call rotation with documented handoff.
 
 **Anti-patterns**:
-- Postmortem que termina en "se le hizo seguimiento". Sin owner, no existe.
-- Alertar en cada deploy "por si acaso" → fatiga de alertas → ignorarlas.
+- A postmortem that ends with "we'll keep an eye on it". No owner, no progress.
+- Alerting on every deploy "just in case" → alert fatigue → ignored alerts.
 
 ---
 
@@ -49,18 +49,18 @@ URL: `/operational-excellence/manage-incidents-and-problems`
 
 URL: `/operational-excellence/manage-and-optimize-cloud-resources`
 
-**Idea central**: Right-sizing, autoscaling y cost monitoring continuo.
+**Core idea**: Right-sizing, autoscaling, and continuous cost monitoring.
 
-**Cómo aplicar**:
-- GKE: usar HPA + VPA en modo recomendación inicialmente, luego enforcement; node autoprovisioning para workloads variables.
-- Cloud Run: configurar concurrency, min/max instances con base en datos reales, no por defecto.
-- Recommender API (Active Assist) para idle resources, sobredimensionamiento, IAM excesivo.
-- Etiquetar recursos con `team`, `environment`, `cost-center` desde Terraform, sin excepciones.
-- Cloud Quotas + Budget alerts por proyecto.
+**How to apply**:
+- GKE: use HPA + VPA in recommendation mode initially, then enforcement; node auto-provisioning for variable workloads.
+- Cloud Run: set concurrency, min/max instances based on real data, not defaults.
+- Recommender API (Active Assist) for idle resources, oversizing, excessive IAM.
+- Tag resources with `team`, `environment`, `cost-center` from Terraform — no exceptions.
+- Cloud Quotas + Budget alerts per project.
 
 **Anti-patterns**:
-- Cloud Run con `min-instances: 1` "por si acaso" en 35 servicios → costo fijo invisible.
-- Discos sobredimensionados que nunca se reducen.
+- Cloud Run with `min-instances: 1` "just in case" across 35 services → invisible fixed cost.
+- Oversized disks that never get reduced.
 
 ---
 
@@ -68,18 +68,18 @@ URL: `/operational-excellence/manage-and-optimize-cloud-resources`
 
 URL: `/operational-excellence/automate-and-manage-change`
 
-**Idea central**: Automatizar procesos, change management estructurado, reducir trabajo manual.
+**Core idea**: Automate processes, structured change management, reduce manual work.
 
-**Cómo aplicar**:
-- Terraform como única fuente de verdad para infra. Cambios manuales en consola = drift, prohibirlos vía Org Policy si posible.
-- GitHub Actions con gates: plan → review → apply. Approvals para `tf-infrastructure/` prod.
-- CI/CD con etapas QA/Staging idénticas a prod (ya implementado, mantenerlo).
-- Feature flags para desacoplar deploy de release.
-- Workflow templates en `workflows-templates/` para reutilización.
+**How to apply**:
+- Terraform as the single source of truth for infrastructure. Manual console changes = drift; forbid them via Org Policy where possible.
+- GitHub Actions with gates: plan → review → apply. Approvals for `tf-infrastructure/` prod.
+- CI/CD with QA/Staging stages identical to prod (already in place — keep it).
+- Feature flags to decouple deploy from release.
+- Workflow templates in `workflows-templates/` for reuse.
 
 **Anti-patterns**:
-- "Cambios urgentes" en consola GCP que nunca regresan a Terraform → drift acumulado.
-- Aprobar tu propio `terraform apply` en prod.
+- "Urgent changes" in the GCP console that never make it back to Terraform → drift accumulates.
+- Approving your own `terraform apply` in prod.
 
 ---
 
@@ -87,23 +87,23 @@ URL: `/operational-excellence/automate-and-manage-change`
 
 URL: `/operational-excellence/continuously-improve-and-innovate`
 
-**Idea central**: Cultura de mejora continua, experimentación, mantenerse al día con innovaciones GCP.
+**Core idea**: Culture of continuous improvement, experimentation, staying current with GCP innovations.
 
-**Cómo aplicar**:
-- Reservar capacity (ej. 10-20%) para mejora técnica / debt / experimentación.
-- Revisar release notes de GCP por servicio crítico (Cloud Run, GKE, Cloud SQL) trimestralmente; evaluar deprecations.
-- POCs aislados (proyecto separado, label `experiment`) antes de adoptar servicios nuevos.
-- Compartir aprendizajes vía postmortems, internal tech talks.
+**How to apply**:
+- Reserve capacity (e.g. 10–20%) for technical improvement / debt / experimentation.
+- Review GCP release notes for critical services (Cloud Run, GKE, Cloud SQL) quarterly; evaluate deprecations.
+- Isolated POCs (separate project, label `experiment`) before adopting new services.
+- Share learnings via postmortems, internal tech talks.
 
 ---
 
 ## Quick checklist Operational Excellence
 
-- [ ] SLOs definidos y monitoreados por servicio crítico
-- [ ] Runbooks versionados en repo
-- [ ] Postmortems blameless con action items asignados
-- [ ] Alerting basado en SLO burn-rate
-- [ ] Recursos etiquetados (team/env/cost-center) desde Terraform
-- [ ] Cambios manuales en consola = excepción documentada, no norma
-- [ ] Recommender revisado mensualmente
-- [ ] Capacity para mejora técnica reservada en planning
+- [ ] SLOs defined and monitored per critical service
+- [ ] Runbooks versioned in repo
+- [ ] Blameless postmortems with assigned action items
+- [ ] Alerting based on SLO burn-rate
+- [ ] Resources tagged (team/env/cost-center) from Terraform
+- [ ] Manual console changes = documented exception, not the norm
+- [ ] Recommender reviewed monthly
+- [ ] Capacity for technical improvement reserved in planning

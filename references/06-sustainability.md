@@ -1,9 +1,9 @@
-# Pilar 6 — Sustainability
+# Pillar 6 — Sustainability
 
 > "Design, build, and manage workloads in Google Cloud that are energy-efficient and carbon-aware."
-> Fuente: https://docs.cloud.google.com/architecture/framework/sustainability
+> Source: https://docs.cloud.google.com/architecture/framework/sustainability
 
-Foco: minimizar huella ambiental. Casi siempre se alinea con cost optimization (recursos eficientes = menos energía = menos costo).
+Focus: minimize environmental footprint. Almost always aligns with cost optimization (efficient resources = less energy = less cost).
 
 ---
 
@@ -11,13 +11,13 @@ Foco: minimizar huella ambiental. Casi siempre se alinea con cost optimization (
 
 URL: `/sustainability/low-carbon-regions`
 
-**Idea central**: Seleccionar regiones GCP con energía renovable y baja intensidad de carbono.
+**Core idea**: Pick GCP regions with renewable energy and low carbon intensity.
 
-**Cómo aplicar**:
-- Consultar Carbon Free Energy (CFE) score por región: https://cloud.google.com/sustainability/region-carbon
-- Para workloads sin restricción regulatoria de data residency: priorizar regiones con CFE alto (ej. `europe-north1`, `us-central1`, `southamerica-east1`).
-- Para Latam con requisitos de residencia: `southamerica-east1` (São Paulo) tiene CFE alto comparado con otras opciones de la región.
-- Org Policies para restringir regiones permitidas — alinear con sostenibilidad y compliance.
+**How to apply**:
+- Check the Carbon Free Energy (CFE) score per region: https://cloud.google.com/sustainability/region-carbon
+- For workloads with no data residency regulation: prioritize high-CFE regions (e.g. `europe-north1`, `us-central1`, `southamerica-east1`).
+- For LATAM with residency requirements: `southamerica-east1` (São Paulo) has a high CFE compared to other options in the region.
+- Org Policies to restrict allowed regions — align with sustainability and compliance.
 
 ---
 
@@ -25,14 +25,14 @@ URL: `/sustainability/low-carbon-regions`
 
 URL: `/sustainability/ai-ml-energy-efficiency`
 
-**Idea central**: AI/ML consume mucho — optimizar es clave.
+**Core idea**: AI/ML consumes a lot — optimization is critical.
 
-**Cómo aplicar**:
-- Modelos eficientes: distillation, quantization, pruning antes de "más GPUs".
-- Batch inference donde latencia lo permita.
-- TPU para workloads que escalen — más eficiente energéticamente que GPU para muchos casos.
-- Reutilizar embeddings/precompute en lugar de recalcular.
-- Model lifecycle: retire modelos no usados.
+**How to apply**:
+- Efficient models: distillation, quantization, pruning before reaching for "more GPUs".
+- Batch inference where latency allows.
+- TPU for workloads that scale — more energy-efficient than GPU in many cases.
+- Reuse embeddings/precompute instead of recomputing.
+- Model lifecycle: retire unused models.
 
 ---
 
@@ -40,12 +40,12 @@ URL: `/sustainability/ai-ml-energy-efficiency`
 
 URL: `/sustainability/optimize-resource-usage`
 
-**Idea central**: Right-sizing, autoscaling, eliminar idle.
+**Core idea**: Right-sizing, autoscaling, removing idle.
 
-**Cómo aplicar** (mismo enfoque que Cost Optimization 4.3):
-- VPA / HPA, Cloud Run min-instances=0 en no-prod, Spot VMs para batch.
-- Autoscaling agresivo en QA/Staging fuera de horario laboral.
-- Decommission servicios deprecados.
+**How to apply** (same approach as Cost Optimization 4.3):
+- VPA / HPA, Cloud Run min-instances=0 in non-prod, Spot VMs for batch.
+- Aggressive autoscaling in QA/Staging outside business hours.
+- Decommission deprecated services.
 
 ---
 
@@ -53,14 +53,14 @@ URL: `/sustainability/optimize-resource-usage`
 
 URL: `/sustainability/energy-efficient-software`
 
-**Idea central**: Software optimizado para performance usa menos recursos inherentemente.
+**Core idea**: Software optimized for performance inherently uses fewer resources.
 
-**Cómo aplicar**:
-- Algoritmos eficientes (O(n) > O(n²) — sí, importa).
-- Lenguajes/runtimes eficientes para hot paths (Go/Rust > Python para CPU-bound).
-- Cache donde sea posible — cómputo no-realizado es el más eficiente.
-- N+1 queries y over-fetching son derroche energético tanto como performance.
-- Build optimizado: tree-shaking, minification para microfrontends → menos bytes transmitidos = menos energía edge-to-user.
+**How to apply**:
+- Efficient algorithms (O(n) > O(n²) — yes, it matters).
+- Efficient languages/runtimes for hot paths (Go/Rust > Python for CPU-bound).
+- Cache where possible — work-not-done is the most efficient kind.
+- N+1 queries and over-fetching are energy waste as much as a performance problem.
+- Optimized builds: tree-shaking, minification for microfrontends → fewer bytes shipped = less edge-to-user energy.
 
 ---
 
@@ -68,14 +68,14 @@ URL: `/sustainability/energy-efficient-software`
 
 URL: `/sustainability/optimize-storage`
 
-**Idea central**: Lifecycle management, archival, optimización de storage.
+**Core idea**: Lifecycle management, archival, storage optimization.
 
-**Cómo aplicar**:
-- GCS lifecycle policies: Standard → Nearline (30 días) → Coldline (90) → Archive (365). Auto-delete obsoletos.
-- BigQuery: partitioning, clustering, tabla con expiration. Storage billing model (logical vs physical).
-- Cloud SQL: ajustar tamaño de disco al uso real; comprimir backups; rotar PITR.
-- Compresión de logs (sink BigQuery con clustering).
-- Deduplicación de datos: snapshots, copias dev de prod.
+**How to apply**:
+- GCS lifecycle policies: Standard → Nearline (30 days) → Coldline (90) → Archive (365). Auto-delete obsolete objects.
+- BigQuery: partitioning, clustering, table expiration. Storage billing model (logical vs physical).
+- Cloud SQL: tune disk size to actual usage; compress backups; rotate PITR.
+- Log compression (BigQuery sink with clustering).
+- Data deduplication: snapshots, dev copies of prod.
 
 ---
 
@@ -83,13 +83,13 @@ URL: `/sustainability/optimize-storage`
 
 URL: `/sustainability/continuously-measure-improve`
 
-**Idea central**: Tracking de métricas de sostenibilidad para identificar oportunidades.
+**Core idea**: Track sustainability metrics to find opportunities.
 
-**Cómo aplicar**:
-- Carbon Footprint reports en Cloud Console (gratis).
-- Export a BigQuery → dashboard con CO2e por proyecto / producto / servicio.
-- KPIs: gCO2e/request, kWh/transacción.
-- Revisión trimestral con engineering.
+**How to apply**:
+- Carbon Footprint reports in the Cloud Console (free).
+- Export to BigQuery → dashboard with CO2e per project / product / service.
+- KPIs: gCO2e/request, kWh/transaction.
+- Quarterly review with engineering.
 
 ---
 
@@ -97,12 +97,12 @@ URL: `/sustainability/continuously-measure-improve`
 
 URL: `/sustainability/culture`
 
-**Idea central**: Compromiso organizacional con prácticas sostenibles.
+**Core idea**: Organizational commitment to sustainable practices.
 
-**Cómo aplicar**:
-- Incluir sustainability como criterio de design review.
-- Reconocer wins de sostenibilidad (no solo costo).
-- Tech talks sobre Green Software Engineering.
+**How to apply**:
+- Include sustainability as a design-review criterion.
+- Recognize sustainability wins (not only cost wins).
+- Tech talks on Green Software Engineering.
 
 ---
 
@@ -110,23 +110,23 @@ URL: `/sustainability/culture`
 
 URL: `/sustainability/industry-guidelines`
 
-**Idea central**: Cumplir estándares y certificaciones reconocidas.
+**Core idea**: Comply with recognized standards and certifications.
 
-**Cómo aplicar**:
-- ISO 14064 (cuantificación de GHG).
-- SBTi (Science Based Targets) si la empresa los adopta.
-- Reportes ESG con datos de Carbon Footprint exportados.
+**How to apply**:
+- ISO 14064 (GHG quantification).
+- SBTi (Science Based Targets) if the company adopts them.
+- ESG reports backed by exported Carbon Footprint data.
 - Green Software Foundation principles.
 
 ---
 
 ## Quick checklist Sustainability
 
-- [ ] Regiones seleccionadas considerando CFE score
-- [ ] Lifecycle policies activas en GCS
-- [ ] Workloads no-prod apagados fuera de horario
-- [ ] Carbon Footprint reports revisados trimestralmente
-- [ ] BigQuery con partitioning + expiration
-- [ ] Decommission de servicios deprecados como práctica
-- [ ] Sustainability como criterio en design reviews
-- [ ] AI/ML: optimización antes de escalar GPU
+- [ ] Regions selected considering CFE score
+- [ ] Active GCS lifecycle policies
+- [ ] Non-prod workloads shut down outside business hours
+- [ ] Carbon Footprint reports reviewed quarterly
+- [ ] BigQuery with partitioning + expiration
+- [ ] Decommissioning of deprecated services as a standing practice
+- [ ] Sustainability as a criterion in design reviews
+- [ ] AI/ML: optimization before scaling GPU
